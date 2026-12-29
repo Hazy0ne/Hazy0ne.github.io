@@ -5,7 +5,7 @@
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, hover = matchMedia('(hover:hover)').matches;
   const DEV = /^(localhost|127\.)/.test(location.hostname), Q = new URLSearchParams(location.search);
   const store = { get() { try { return localStorage.getItem('berdakov-lang'); } catch { return null; } }, set(v) { try { localStorage.setItem('berdakov-lang', v); } catch { /* память недоступна */ } } };
-  let G = Q.get('l') || store.get() || (navigator.language || 'en').slice(0, 2); if (!TXT[G]) G = 'en';
+  let G = Q.get('l') || store.get() || (navigator.language || 'en').slice(0, 2); if (!TXT[G]) G = 'en'; store.set(G);
   const pause = t => new Promise(r => setTimeout(r, t)), SQ = '<i class="q"></i>';
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M7 3h14v14"/></svg>', PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z" style="fill:currentColor"/></svg>';
 
@@ -167,7 +167,7 @@
   const nop = () => $('.me').classList.add('solo'), me = $('#ph img'); me.onerror = nop; if (me.complete && !me.naturalWidth) nop();
   const secs = ['work', 'services', 'price', 'about'].map(i => $('#' + i)), rail = $('#rail');
   const spy = () => {
-    $('#top').classList.toggle('on', scrollY > 30); let k = 'work'; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) k = s.id; }); $$('#nav a:not(.btn)').forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    $('#top').classList.toggle('on', scrollY > 30); let k = 'work'; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) k = s.id; }); $$('#nav a:not(.btn)').forEach(a => a.hash === '#' + k || (k === 'about' && a.pathname.endsWith('about.html')) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const y = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);  rail.style.setProperty('--y', y);
   };
   addEventListener('scroll', spy, { passive: true }); addEventListener('resize', () => { measure(); spy(); });
@@ -194,6 +194,15 @@
       await run(full(), at(), 620, 'cubic-bezier(.7,0,.15,1)');
     } finally { dot.style.opacity = ''; wipe.hidden = true; wipe.getAnimations().forEach(x => x.cancel()); wiping = false; }
   };
+
+  /* переход на страницу «Обо мне»: квадрат растёт из места щелчка и заливает экран */
+  addEventListener('click', e => {
+    const a = e.target.closest('a[href="about.html"]'); if (!a || still || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault(); if (wiping) return; wiping = true; wipe.hidden = false;
+    wipe.animate([{ transform: `translate(${e.clientX - innerWidth / 2}px,${e.clientY - innerHeight / 2}px) scale(.1)` }, { transform: `scale(${Math.max(innerWidth, innerHeight) / 64 * 1.06})` }], { duration: 460, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+    setTimeout(() => { location.href = a.href; }, 470);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { wipe.hidden = true; wipe.getAnimations().forEach(x => x.cancel()); wiping = false; } });
 
   /* ---------- квадратный курсор ---------- */
   const cu = $('#cur'), LEFT = '<svg viewBox="0 0 28 20"><path d="M27 10H2M10 2l-8 8 8 8"/></svg>', RIGHT = '<svg viewBox="0 0 28 20"><path d="M1 10h25M18 2l8 8-8 8"/></svg>'; let cuK = '', cx = -1, cy = -1;

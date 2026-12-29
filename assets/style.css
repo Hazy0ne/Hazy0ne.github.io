@@ -97,3 +97,5 @@ footer{border-top:1px solid #3a3a3e}
 .me p+p{margin-top:.8rem}
 footer img{display:block;width:9.4rem;height:auto}
 #wipe{position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px;background:var(--red);z-index:80;will-change:transform}#wipe[hidden]{display:none}
+
+.me .mo{margin-top:1.5rem}

@@ -1,0 +1,15 @@
+/* подробности маршрута */
+.dt{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.4rem,2.6vw,2.2rem) clamp(2rem,5vw,5rem);padding:clamp(1.6rem,3vw,2.8rem) var(--pad);align-items:start}
+.dt h2{font-size:clamp(1.6rem,2.3vw,2.2rem);margin:0 0 .8rem}.dt-l ul+h2{margin-top:1.6rem}
+.dt-s p{max-width:40em;line-height:1.55}.dt-s p+p{margin-top:.8em}
+.dt-l li{padding:.42rem 0;line-height:1.35;border-top:1px solid var(--dl)}
+.dt-g{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--dg)}.dt-g[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66.6%}
+.dt-g button{display:block;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in;border-radius:var(--dr)}.dt-g img{width:100%;height:clamp(150px,19vw,280px);object-fit:cover;transition:transform .5s}.dt-g button:hover img{transform:scale(1.04)}
+.dt-box{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:96vw;max-height:96vh}.dt-box::backdrop{background:rgb(6 6 20/.9)}
+.dt-box>img{max-width:94vw;height:min(80vh,820px);width:min(94vw,1100px);object-fit:contain;margin:auto}.dt-box div{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;align-items:center;padding:.8rem}
+.dt-box button{background:none;border:0;color:#fff;font-weight:600;padding:.5rem .7rem;text-decoration:underline;text-underline-offset:.2em}.dt-box button:hover{text-decoration-thickness:3px}.dt-box button:focus-visible{outline:3px solid #fff}
+@media (max-width:860px){.dt{grid-template-columns:minmax(0,1fr)}.dt-g[data-n="2"]{max-width:none}.dt-g img{height:28vw}}
+@media (prefers-reduced-motion:reduce){.dt-g img{transition:none}}
+:root{--dl:var(--l);--dg:1rem;--dr:0}.dt-g button{clip-path:polygon(0 1.6rem,1.6rem 0,calc(100% - 1.6rem) 0,100% 1.6rem,100% 100%,0 100%)}.dt-g button:focus-visible{outline-offset:-6px}
+@media (min-width:560px) and (max-width:860px){.dt-l ul{columns:2;column-gap:2rem}.dt-l li{break-inside:avoid}}
+@media (min-width:560px) and (max-width:900px){.t-b dl{grid-template-columns:1fr 1fr!important}}
