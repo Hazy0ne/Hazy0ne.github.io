@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Calder Circuits</title>
+<meta name="claude:search" content="Demo website for an invented circuit board manufacturer: configure a board, watch the board change and get a price and dispatch date. Solder-mask green with copper.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{--mask:#0c5a3c;--deep:#06281c;--cu:#e8a35c;--ink:#0a1f17}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Sora,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.06;font-weight:700}h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-weight:700}
+.btn,button{font:inherit;font-weight:600;cursor:pointer}:focus-visible{outline:3px solid #ffb86b;outline-offset:3px}
+.top{background:var(--deep);color:#fff;padding-bottom:clamp(32px,5vw,64px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}.bar b{font-size:19px}.bar nav{display:flex;gap:26px}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline}
+.head{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 48px;align-items:end;padding-block:clamp(16px,3vw,36px)}.head p{color:#c4ddd2;font-size:18px;max-width:42ch}
+.tool{display:grid;grid-template-columns:1.25fr 1fr;border-radius:10px;overflow:hidden;background:#fff;color:var(--ink)}
+.stage{background:#0f3a2a;display:grid;place-items:center;padding:clamp(16px,3vw,40px);min-height:380px}#pcb{width:100%;aspect-ratio:640/460;display:grid;place-items:center}#pcb i{display:block;border-radius:9px;background:#0c5a3c center/cover;transition:width .2s,height .2s}
+.opts{padding:clamp(20px,2.6vw,34px);display:grid;gap:18px;align-content:start}
+fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;font-size:14px;padding:0;margin-bottom:6px;display:block}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:44px;padding:0 14px;border:1.5px solid #9db3aa;border-radius:6px;background:#fff;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--mask);border-color:var(--mask);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}input[type=range]{width:100%;accent-color:var(--mask);height:32px}
+.tot{border-top:2px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}.tot strong{font-size:44px;line-height:1;font-variant-numeric:tabular-nums;display:block}.tot small{font-size:14px;color:#41584e}
+.go{background:var(--cu);color:#251304;border:0;border-radius:6px;min-height:52px;padding:0 22px;text-decoration:none;display:inline-flex;align-items:center}.go:hover{background:#f3b878}
+.msg{background:#eaf4ef;padding:12px 14px;border-radius:6px}
+section{padding-block:clamp(56px,8vw,100px)}
+.time{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;position:relative}.time div{padding:28px 16px 0 0;border-top:6px solid var(--cu);position:relative}.time div::before{content:"";position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--cu)}.time img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;margin-bottom:14px}.time h3{font-size:18px}.time p{font-size:15px;margin-top:4px}
+.spec{background:var(--mask);color:#fff}.spec .w{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}table{width:100%;border-collapse:collapse;font-size:17px}td,th{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid #ffffff55;font-weight:400}th{font-weight:600}
+footer{background:var(--deep);color:#c4ddd2;padding-block:34px;font-size:14px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.bar nav{display:none}.head,.tool,.spec .w{grid-template-columns:1fr}.stage{min-height:0}.time{grid-template-columns:1fr;border-left:6px solid var(--cu)}.time div{border:0;padding:0 0 22px 26px}.time div::before{left:-15px;top:0}}
+</style></head><body>
+<div class="top"><div class="w"><div class="bar"><b>Calder Circuits</b><nav><a href="#how">How it works</a><a href="#spec">Capabilities</a></nav><a class="btn" href="tel:+4401632555014">01632 555 014</a></div>
+<div class="head"><h1>Price your board before your tea goes cold</h1><p>Prototype and small-batch circuit boards, made in our own workshop. Set the options and see the price straight away.</p></div>
+<div class="tool"><div class="stage"><div id="pcb" role="img" aria-label="Preview of your circuit board"><i></i></div></div>
+<form class="opts" id="f"><fieldset><legend>Layers</legend><div class="seg" id="lay"></div></fieldset><fieldset><legend>Solder mask</legend><div class="seg" id="col"></div></fieldset>
+<div class="two"><label class="lab">Width <span id="wv"></span><input type="range" id="wd" min="40" max="200" step="5" value="110"></label><label class="lab">Height <span id="hv"></span><input type="range" id="ht" min="30" max="140" step="5" value="75"></label></div>
+<fieldset><legend>Quantity</legend><div class="seg" id="qty"></div></fieldset><fieldset><legend>Turnaround</legend><div class="seg" id="spd"></div></fieldset>
+<div class="tot"><div><strong id="p"></strong><small id="each"></small></div><button class="go">Upload Gerber files</button></div><p class="msg" id="msg" role="status" hidden></p></form></div></div></div>
+<section id="how"><div class="w"><h2>From file to finished board</h2><div class="time"><div><img src="img/c5.webp" width="960" height="720" loading="lazy" alt=""><h3>Upload</h3><p>Gerber, DXF or a scan of an old board.</p></div><div><img src="img/c1.webp" width="960" height="720" loading="lazy" alt=""><h3>File check</h3><p>An engineer looks at every job by eye.</p></div><div><img src="img/c2.webp" width="960" height="720" loading="lazy" alt=""><h3>Etch and drill</h3><p>All in one building, no brokers.</p></div><div><img src="img/c3.webp" width="960" height="720" loading="lazy" alt=""><h3>Electrical test</h3><p>Each net is tested before packing.</p></div><div><img src="img/c4.webp" width="960" height="720" loading="lazy" alt=""><h3>Dispatch</h3><p>Tracked, with a test report in the box.</p></div></div></div></section>
+<section class="spec" id="spec"><div class="w"><h2>What we can make</h2><table><tr><th>Smallest track and gap</th><td>0.15 mm</td></tr><tr><th>Smallest hole</th><td>0.25 mm</td></tr><tr><th>Board thickness</th><td>0.8 to 2.4 mm</td></tr><tr><th>Finish</th><td>Lead-free HASL or gold</td></tr><tr><th>Batch size</th><td>1 to 500 boards</td></tr></table></div></section>
+<footer><div class="w"><span>Calder Circuits</span><span>Demo project. The company, prices and phone number are invented, photos are generated.</span></div></footer>
+<script>{
+const $=i=>document.getElementById(i),S={lay:2,col:'Green',qty:10,spd:'Standard'};
+const O={lay:[1,2,4,6],col:['Green','Blue','Red','Black'],qty:[1,5,10,50,100],spd:['Standard','Express']};
+const seg=()=>{for(const k in O)$(k).innerHTML=O[k].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${v}</button>`).join('')};
+const work=(d,n)=>{while(n)if(d.setDate(d.getDate()+1),d.getDay()%6)n--;return d};
+function draw(){
+ const w=+$('wd').value,h=+$('ht').value,k=Math.min(560/w,400/h,5),W=w*k,H=h*k;$('wv').textContent=w+' mm';$('hv').textContent=h+' mm';
+ const p=$('pcb').firstElementChild;p.style.width=W/6.4+'%';p.style.height=H/4.6+'%';p.style.backgroundImage=`url(img/pcb-${S.col.toLowerCase()}.webp)`;
+ p.style.boxShadow=[...Array(S.lay)].flatMap((_,i)=>[`${i*5+3}px ${i*5+3}px 0 #d9cfa4`,`${i*5+5}px ${i*5+5}px 0 #c9853f`]).join()+`,${S.lay*5+14}px ${S.lay*5+22}px 34px #000a`;
+ const area=w*h/1e4*S.qty,f={1:1,2:1.25,4:2.1,6:3}[S.lay],ex=S.spd==='Express',tot=Math.round((38+area*7*f+(f-1)*30+(S.col!=='Green'?12:0))*(ex?1.6:1));
+ $('p').textContent='£'+tot.toLocaleString('en-GB');const d=work(new Date(),ex?2:7);$('each').textContent=`£${(tot/S.qty).toFixed(2)} each. Leaves us ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`;
+}
+$('f').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const{k,v}=b.dataset;S[k]=isNaN(v)?v:+v;seg();$(k).querySelector('[aria-pressed=true]').focus();draw()}};
+$('wd').oninput=$('ht').oninput=draw;$('f').onsubmit=e=>{e.preventDefault();$('msg').hidden=false;$('msg').textContent='In the live version the file upload opens here. This is a demo, nothing was sent.'};
+seg();draw();O.col.forEach(c=>{new Image().src=`img/pcb-${c.toLowerCase()}.webp`})}</script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lantern Cottage</title>
+<meta name="claude:search" content="Demo website for an invented harbour holiday cottage: pick nights in the calendar, see the price and ask to book direct. An evening harbour.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--sea:#0d5c75;--deep:#083a4d;--sun:#ff7a59;--sky:#ffd3bd;--ink:#0a2a36}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}h1,h2,h3,p{margin:0}a{color:inherit}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400}h1{font-size:clamp(44px,6.6vw,92px);line-height:1}h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05}.w{max-width:1200px;margin:auto;padding-inline:max(20px,4vw)}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--sun);color:#3a1002;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:hover,.btn:hover{background:#ff9476}:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+.hero{background:var(--sky) url(img/harbour.webp) 50% 100%/cover no-repeat;min-height:clamp(560px,58vw,860px)}.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}.bar b{font:400 23px "Young Serif",Georgia,serif}.hero p{font-size:20px;max-width:36ch;margin:16px 0 22px}.hero .t{padding-top:clamp(10px,2vw,28px)}
+.book{background:var(--sea);color:#fff;padding-block:clamp(36px,5vw,72px)}.book .w{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.cal{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(14px,2vw,26px)}.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh h3{font-size:26px}.mh button{background:#e4f0f3;color:var(--ink);width:46px;padding:0;min-height:46px;font-size:20px}.mh button:disabled{opacity:.35}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.g span{text-align:center;font-size:14px;font-weight:700;padding:4px 0}.g button{padding:0;min-height:46px;background:#e4f0f3;color:var(--ink);border-radius:8px;font-variant-numeric:tabular-nums}.g button:hover{background:#c5e0e7}.g button:disabled{background:none;color:#7d929a;text-decoration:line-through;font-weight:400;cursor:default}.g button.in{background:#ffd3bd}.g button.e{background:var(--sun)}
+.sum strong{font:400 clamp(50px,6vw,76px)/1 "Young Serif",Georgia,serif;display:block;margin:6px 0 10px}form{display:grid;gap:12px;margin-top:18px}label{font-weight:700;font-size:15px}input{display:block;width:100%;min-height:50px;margin-top:4px;border:0;border-radius:10px;font:inherit;padding:0 14px;color:var(--ink);background:#fff}.msg{background:var(--sky);color:var(--ink);padding:12px 14px;border-radius:10px}
+section{padding-block:clamp(56px,8vw,100px)}.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}.rooms img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:14px}.rooms h3{font-size:25px}
+.near{background:var(--sun);color:#3a1002}.near ul{list-style:none;padding:0;margin:26px 0 0}.near li{display:grid;grid-template-columns:7em 1fr;gap:20px;border-top:2px solid #3a1002;padding:14px 0;font-size:20px}.near b{font:400 26px/1.3 "Young Serif",Georgia,serif}
+footer{background:var(--deep);color:#d5e8ee;padding-block:32px;font-size:15px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(min-width:861px){h1{font-size:clamp(44px,5.4vw,84px)}.hero p{max-width:none}.hero .t{padding-top:6px}}
+@media(max-width:860px){.book .w,.rooms{grid-template-columns:1fr}}
+@media(max-width:560px){.bar .btn{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px}.bar b{font-size:19px;line-height:1.1}.bar{gap:12px}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="bar"><b>Lantern Cottage</b><a class="btn" href="#book">Check dates</a></div><div class="t"><h1>Wake up on the harbour wall</h1><p>A fisherman's cottage for four, twelve steps from the water. Book direct, without a booking fee.</p></div></div>
+</div>
+<section class="book" id="book"><div class="w"><div class="cal"><div class="mh"><button id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button id="nx" aria-label="Next month">›</button></div><div class="g" id="g"></div></div>
+<div class="sum"><h2 id="st"></h2><strong id="pr"></strong><p id="dt"></p><form id="f"><label>Email<input id="m" type="email" autocomplete="email" required></label><button>Ask to book</button><p class="msg" id="msg" role="status" hidden></p></form></div></div></section>
+<section><div class="w"><h2>Small house, big windows</h2><div class="rooms">
+<div><img class="ph" src="img/bed.webp" width="1080" height="720" loading="lazy" alt="Bedroom with blue linen and a harbour window"><h3>Two bedrooms</h3><p>One double and one twin, both facing the boats.</p></div>
+<div><img class="ph" src="img/stove.webp" width="1080" height="720" loading="lazy" alt="Wood stove with a fire"><h3>A real stove</h3><p>The first basket of logs is on us.</p></div>
+<div><img class="ph" src="img/cof.webp" width="1080" height="720" loading="lazy" alt="Coral mug on a bench above the harbour"><h3>Coffee outside</h3><p>A bench on the wall, in the sun until noon.</p></div></div></div></section>
+<section class="near"><div class="w"><h2>Leave the car</h2><ul><li><b>1 min</b><span>Slipway for kayaks and cold feet</span></li><li><b>4 min</b><span>Bakery, open from seven</span></li><li><b>10 min</b><span>Sandy beach, dogs welcome in winter</span></li></ul></div></section>
+<footer><div class="w"><span>Lantern Cottage</span><span>Demo project. The cottage, prices and free dates are invented, photos are generated.</span></div></footer>
+<script>{
+const $=i=>document.getElementById(i),D=864e5,n=new Date(),T=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());let off=0,a=null,b=null;
+const taken=t=>{const d=Math.floor(t/D);return d%17<4||d%29<3},fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),rate=t=>{const d=new Date(t),m=d.getUTCMonth();return(m>4&&m<9?165:115)+(d.getUTCDay()>4?25:0)};
+const free=(x,y)=>{for(let t=x;t<y;t+=D)if(taken(t))return false;return true};
+for(let t=T+9*D;!a;t+=D)if(free(t,t+4*D)){a=t;b=t+4*D}
+{const d=new Date(a);off=(d.getUTCFullYear()-n.getFullYear())*12+d.getUTCMonth()-n.getMonth()}
+function draw(){
+ const f=new Date(Date.UTC(n.getFullYear(),n.getMonth()+off,1)),m=f.getUTCMonth(),pad=(f.getUTCDay()+6)%7;$('mt').textContent=f.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});$('pv').disabled=off===0;$('nx').disabled=off===11;
+ let h=['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(pad);
+ for(let t=+f;new Date(t).getUTCMonth()===m;t+=D){const no=t<=T||(taken(t)&&!(a&&!b&&t>a&&free(a,t))&&t!==b);h+=`<button data-t="${t}" ${no?'disabled':''} class="${t===a||t===b?'e':a&&b&&t>a&&t<b?'in':''}" aria-label="${fmt(t)}">${new Date(t).getUTCDate()}</button>`}
+ $('g').innerHTML=h;
+ if(a&&b){let s=45;for(let t=a;t<b;t+=D)s+=rate(t);const k=(b-a)/D;$('st').textContent=`${k} ${k===1?'night':'nights'}`;$('pr').textContent='£'+s;$('dt').textContent=`${fmt(a)} to ${fmt(b)}, up to four guests. Cleaning of £45 is included.`}
+ else{$('st').textContent=a?'Now the last day':'Pick your first night';$('pr').textContent='£0';$('dt').textContent=a?`From ${fmt(a)}.`:'Crossed-out nights are taken.'}
+}
+$('g').onclick=e=>{const x=e.target.closest('button');if(!x)return;const t=+x.dataset.t;if(!a||b||t<=a||!free(a,t)){if(taken(t))return;a=t;b=null}else b=t;draw();$('g').querySelector(`[data-t="${t}"]`)?.focus()};
+$('pv').onclick=()=>{off--;draw()};$('nx').onclick=()=>{off++;draw()};
+$('f').onsubmit=e=>{e.preventDefault();$('msg').hidden=false;$('msg').textContent=a&&b?'In the live version the owner gets your dates now. This is a demo, nothing was sent.':'Please pick your nights first.'};
+draw()}</script></body></html>

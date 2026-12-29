@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Schleifwerk Lindau</title>
+<meta name="claude:search" content="Demo-Website einer erfundenen Messerschleiferei: Preise berechnen, Messer per Post schicken, Auftrag anlegen. Dunkler Stahl mit orangefarbenen Funken.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--ink:#17191b;--steel:#dfe4e6;--hot:#ff5a1f;--mid:#5b646a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}a{color:inherit}
+.w{max-width:1200px;margin:auto;padding-inline:max(20px,4vw)}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:.95;font-weight:850;font-stretch:80%}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1;font-weight:800;font-stretch:82%}
+.btn,button{font:inherit;font-weight:700;border:0;border-radius:4px;min-height:50px;padding:0 24px;background:var(--hot);color:#17191b;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{background:#ff7a48}:focus-visible{outline:3px solid #2e7bff;outline-offset:3px}
+.top{background:var(--ink);color:#fff;overflow:hidden}
+.bar{display:flex;gap:24px;align-items:center;justify-content:space-between;padding-block:18px}
+.bar b{font-size:21px;font-weight:850;font-stretch:85%}.bar nav{display:flex;gap:24px}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline}
+.hero{padding-block:clamp(28px,5vw,64px) 0;position:relative}
+.hero p{font-size:20px;max-width:34ch;margin:20px 0 26px;color:#cfd6d9}
+.cta{display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center}.cta span{color:#cfd6d9}
+.knife{display:block;width:100%;height:clamp(260px,40vw,640px);object-fit:cover;object-position:50% 40%;margin-top:-20px;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+section{padding-block:clamp(56px,8vw,104px)}
+.calc{background:var(--steel)}
+.calc .w{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;border-top:2px solid var(--ink);padding:14px 0}
+.item:last-child{border-bottom:2px solid var(--ink)}
+.item strong{display:block;font-size:20px;line-height:1.2}.item small{font-size:15px;color:#454d52}
+.st{display:flex;align-items:center;gap:4px}.st button{min-height:44px;width:44px;padding:0;justify-content:center;background:var(--ink);color:#fff;font-size:22px}.st output{width:36px;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.sum{background:var(--ink);color:#fff;padding:clamp(22px,3vw,34px);border-radius:6px}
+.sum .big{font-size:clamp(52px,7vw,84px);line-height:1;font-weight:850;font-stretch:80%;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.sum p{color:#cfd6d9}form{display:grid;gap:12px;margin-top:20px}
+label{font-weight:600;font-size:15px}input{display:block;width:100%;min-height:48px;margin-top:4px;border:0;border-radius:4px;padding:0 12px;font:inherit;background:#fff;color:var(--ink)}
+.ok{background:#fff;color:var(--ink)!important;padding:14px;border-radius:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:36px;list-style:none}
+.steps img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:16px;border-radius:6px}.steps h3{font-size:24px;line-height:1.15;margin-bottom:6px}
+.faq{background:var(--hot)}.faq .w{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+details{border-top:2px solid var(--ink);padding:16px 0}summary{font-weight:750;font-size:20px;cursor:pointer}details p{margin-top:8px;max-width:58ch}
+footer{background:var(--ink);color:#cfd6d9;padding-block:36px;font-size:15px}footer .w{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:820px){.bar nav{display:none}.calc .w,.steps,.faq .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:560px){.bar .btn{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px}.bar b{font-size:19px;line-height:1.1}.bar{gap:12px}}
+</style></head><body>
+<div class="top"><div class="w">
+<div class="bar"><b>Schleifwerk Lindau</b><nav><a href="#preis">Preise</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a></nav><a class="btn" href="#preis">Auftrag anlegen</a></div>
+<div class="hero"><h1>Stumpf rein.<br>Rasierscharf zurück.</h1><p>Schicken Sie uns Ihre Messer per Post. Wir schleifen von Hand und senden sie sicher verpackt zurück.</p>
+<div class="cta"><a class="btn" href="#preis">Preis berechnen</a><span>Ab 9 Euro pro Klinge</span></div></div></div>
+<img class="knife" src="img/knife.webp" width="1920" height="832" alt="Kochmesser, unter der Schneide sprühen Funken"></div>
+<section class="calc" id="preis"><div class="w"><div><h2>Was soll scharf werden?</h2><div id="items" style="margin-top:28px"></div></div>
+<div class="sum"><p>Ihr Preis mit Rückversand</p><div class="big" id="sum"></div><p id="ship"></p>
+<form id="f"><label>Name<input id="n" autocomplete="name" required></label><label>E-Mail<input id="m" type="email" autocomplete="email" required></label><button>Auftrag anlegen</button><p class="ok" id="ok" role="status" hidden></p></form></div></div></section>
+<section id="ablauf"><div class="w"><h2>In drei Schritten zurück in der Küche</h2><ol class="steps">
+<li><img class="ph" src="img/pack.webp" width="1080" height="720" loading="lazy" alt="Messer wird in Pappe gewickelt"><h3>Einpacken</h3><p>Klingen in Pappe wickeln, Auftragsnummer dazulegen, Paket abgeben.</p></li>
+<li><img class="ph" src="img/wet.webp" width="1080" height="720" loading="lazy" alt="Klinge am nassen Schleifstein"><h3>Schleifen</h3><p>Nassschliff von Hand, abgezogen auf Leder. Kleine Scharten gehen mit raus.</p></li>
+<li><img class="ph" src="img/tom.webp" width="1080" height="720" loading="lazy" alt="Scharfes Messer schneidet eine Tomate"><h3>Losschneiden</h3><p>Sie bekommen eine Nachricht, sobald das Paket auf dem Rückweg ist.</p></li></ol></div></section>
+<section class="faq" id="fragen"><div class="w"><h2>Gut zu wissen</h2><div>
+<details open><summary>Schleifen Sie auch Wellenschliff?</summary><p>Ja. Jede Welle wird einzeln nachgezogen, deshalb kostet ein Brotmesser etwas mehr.</p></details>
+<details><summary>Kann ich die Messer auch vorbeibringen?</summary><p>Ja, während der Öffnungszeiten. Der Rückversand entfällt dann.</p></details>
+<details><summary>Arbeiten Sie für Restaurants?</summary><p>Ab zehn Klingen ist der Rückversand frei. Für feste Termine schreiben Sie uns.</p></details></div></div></section>
+<footer><div class="w"><span>Schleifwerk Lindau</span><span>Demo-Projekt. Firma, Preise und Angaben sind erfunden, Bilder generiert.</span></div></footer>
+<script>{
+const P=[['Kochmesser','Alle glatten Klingen bis 30 cm',9,2],['Brotmesser','Wellenschliff',13,1],['Küchenschere','Zerlegt und geschliffen',10,0],['Taschenmesser','Auch Jagdmesser',8,0]];
+const $=i=>document.getElementById(i),e=v=>v.toLocaleString('de',{style:'currency',currency:'EUR'});
+$('items').innerHTML=P.map((p,i)=>`<div class="item"><div><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="price">${p[2]} €</span><div class="st"><button type="button" data-i="${i}" data-d="-1" aria-label="${p[0]} weniger">−</button><output id="o${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="${p[0]} mehr">+</button></div></div>`).join('');
+const draw=()=>{let n=0,s=0;P.forEach((p,i)=>{n+=p[3];s+=p[2]*p[3];$('o'+i).textContent=p[3]});const v=n&&n<10?5.9:0;$('sum').textContent=e(s+v);$('ship').textContent=!n?'Wählen Sie mindestens eine Klinge.':v?`${n} ${n===1?'Klinge':'Klingen'}, Rückversand 5,90 € inklusive. Ab 10 Klingen frei.`:`${n} Klingen, Rückversand frei.`;return n};
+$('items').onclick=x=>{const b=x.target.closest('button');if(b){const p=P[b.dataset.i];p[3]=Math.max(0,Math.min(50,p[3]+ +b.dataset.d));draw()}};
+$('f').onsubmit=x=>{x.preventDefault();$('ok').hidden=false;$('ok').textContent=draw()?`Danke, ${$('n').value}. In der echten Version käme jetzt Ihre Auftragsnummer per E-Mail. Dies ist eine Demo, es wurde nichts gesendet.`:'Bitte zuerst eine Klinge wählen.'};
+draw()}</script></body></html>
